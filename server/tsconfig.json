@@ -1,0 +1,25 @@
+{
+  "compilerOptions": {
+    // Onde estão os arquivos e para onde vai o resultado
+    "rootDir": "./src",
+    "outDir": "./dist",
+
+    // Ambiente: Node moderno
+    "module": "nodenext",
+    "target": "esnext",
+    "lib": ["esnext"],
+    "types": ["node"],
+
+    // Ajuda a achar erros no código gerado
+    "sourceMap": true,
+
+    // Regras recomendadas
+    "strict": true,
+    "verbatimModuleSyntax": true,
+    "isolatedModules": true,
+    "noUncheckedSideEffectImports": true,
+    "moduleDetection": "force",
+    "skipLibCheck": true
+  },
+  "include": ["src"]
+}
