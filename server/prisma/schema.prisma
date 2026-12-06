@@ -58,7 +58,8 @@ model Exercicio {
   proximaProgressao     Exercicio?  @relation("Progressao", fields: [idProximaProgressao], references: [id], onDelete: SetNull)
   progressoesAnteriores Exercicio[] @relation("Progressao")
 
-  metas Meta[]
+  metas  Meta[]
+  series Serie[]
 
   @@map("exercicio")
 }
@@ -91,7 +92,26 @@ model Sessao {
   usuario Usuario @relation(fields: [idUsuario], references: [id], onDelete: Cascade)
   treino  Treino? @relation(fields: [idTreino], references: [id], onDelete: SetNull)
 
+  series Serie[]
+
   @@index([idUsuario, data])
   @@index([idTreino])
   @@map("sessao")
+}
+
+model Serie {
+  id          Int      @id @default(autoincrement())
+  idSessao    Int      @map("id_sessao")
+  idExercicio Int      @map("id_exercicio")
+  numero      Int
+  repeticoes  Int?
+  segundos    Int?
+  carga       Decimal? @db.Decimal(5, 2)
+
+  sessao    Sessao    @relation(fields: [idSessao], references: [id], onDelete: Cascade)
+  exercicio Exercicio @relation(fields: [idExercicio], references: [id], onDelete: Restrict)
+
+  @@unique([idSessao, idExercicio, numero])
+  @@index([idExercicio])
+  @@map("serie")
 }
