@@ -36,3 +36,23 @@ model Treino {
   @@index([idUsuario])
   @@map("treino")
 }
+
+enum TipoMedicao {
+  REPETICOES
+  TEMPO
+  CARGA_REPETICOES
+
+  @@map("tipo_medicao")
+}
+
+model Exercicio {
+  id                  Int         @id @default(autoincrement())
+  nome                String      @unique @db.VarChar(100)
+  tipoMedicao         TipoMedicao @map("tipo_medicao")
+  idProximaProgressao Int?        @map("id_proxima_progressao")
+
+  proximaProgressao     Exercicio?  @relation("Progressao", fields: [idProximaProgressao], references: [id], onDelete: SetNull)
+  progressoesAnteriores Exercicio[] @relation("Progressao")
+
+  @@map("exercicio")
+}
