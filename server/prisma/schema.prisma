@@ -19,5 +19,20 @@ model Usuario {
   senhaHash String   @map("senha_hash") @db.VarChar(255)
   criadoEm  DateTime @default(now()) @map("criado_em")
 
+  treinos Treino[]
+
   @@map("usuario")
+}
+
+model Treino {
+  id              Int      @id @default(autoincrement())
+  nome            String   @db.VarChar(100)
+  qtTempoEstimado Int?     @map("qt_tempo_estimado")
+  idUsuario       Int      @map("id_usuario")
+  criadoEm        DateTime @default(now()) @map("criado_em")
+
+  usuario Usuario @relation(fields: [idUsuario], references: [id], onDelete: Cascade)
+
+  @@index([idUsuario])
+  @@map("treino")
 }
